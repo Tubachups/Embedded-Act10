@@ -1,0 +1,21 @@
+# ---- Python ----
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.pdb
+*.pkl
+
+# ---- Virtual Environments ----
+.venv/
+venv/
+env/
+
+.vscode
+
+# Ignore all contents inside dataset, but keep the folder
+facial_recognition/dataset/*
+# Keep the dataset folder itself
+!facial_recognition/dataset/.gitkeep
+
+*.pickle

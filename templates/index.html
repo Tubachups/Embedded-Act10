@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Face Recognition System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <h1>Face Recognition System</h1>
+  
+  <!-- Alert notification panel -->
+  <div id="alertPanel">
+    <strong>⚠️ ALERT:</strong> <span id="alertMessage">Unknown face detected!</span>
+  </div>
+  
+  <!-- Voice command notification -->
+  <div id="voiceNotification">
+    <span id="voiceNotificationText"></span>
+  </div>
+  
+  <div class="main-container">
+    <!-- Video feed section -->
+    <div class="video-section">
+      <div class="video-wrapper">
+        <img src="{{ url_for('video') }}" alt="Live Stream" id="videoFeed">
+        <div class="video-overlay">
+          <span class="live-indicator">● LIVE</span>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Detected Faces Panel -->
+    <div class="faces-panel">
+      <div class="panel-header">
+        <h3>👤 Detected Faces</h3>
+        <span id="faceCount" class="face-count">0 faces</span>
+      </div>
+      <div id="facesGrid" class="faces-grid">
+        <div class="no-faces">
+          <span class="no-faces-icon">👁️</span>
+          <p>No faces detected</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Detection info panel -->
+  <div id="detectionInfo">
+    <strong>Detection Status:</strong> <span id="detectionStatus">Monitoring...</span>
+  </div>
+  
+  <!-- Voice Control Panel -->
+  <div class="voice-control">
+    <h3>🎤 Voice Control</h3>
+    <div class="voice-status">
+      <span id="voiceIndicator" class="voice-indicator"></span>
+      <span id="voiceStatusText">Voice control inactive</span>
+    </div>
+    <button id="voiceToggleBtn" onclick="toggleVoiceControl()">🎤 Enable Voice Control</button>
+    <div class="voice-commands-help">
+      <strong>Available commands:</strong>
+      <ul>
+        <li>"Capture" / "Take photo" - Capture a headshot</li>
+        <li>"Train" / "Train model" - Train the recognition model</li>
+        <li>"Status" / "Who is there" - Get detection status</li>
+        <li>"Stop" - Stop voice control</li>
+        <li>"Start" - Resume voice control</li>
+      </ul>
+    </div>
+    <div id="lastVoiceCommand"></div>
+  </div>
+  
+  <div class="controls">
+    <h3>Capture Headshots</h3>
+    <input type="text" id="personName" placeholder="Enter person's name" list="peopleList">
+    <datalist id="peopleList">
+      {% for person in people %}
+      <option value="{{ person }}">
+      {% endfor %}
+    </datalist>
+    <button onclick="capturePhoto()">📸 Capture Photo</button>
+    <span id="photoCount"></span>
+    
+    <div id="status"></div>
+    
+    <h3>Train Model</h3>
+    <p>After capturing photos, train the model to recognize faces:</p>
+    <button class="train-btn" onclick="trainModel()">🧠 Train Model</button>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
